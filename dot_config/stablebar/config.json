@@ -1,0 +1,323 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.23.0/stablebar.schema.json",
+  "theme": {
+    "id": "dot"
+  },
+  "bar": {
+    "keepWindowsClear": true,
+    "appearance": null
+  },
+  "widgets": [
+    {
+      "id": "apple",
+      "type": "appleMenu",
+      "position": "left"
+    },
+    {
+      "id": "workspaces",
+      "position": "left",
+      "type": "workspaces",
+      "workspace": {
+        "showEmpty": true,
+        "windows": false,
+        "magnification": null,
+        "indicatorStyle": {
+          "offsetY": -4
+        },
+        "appStyle": {
+          "foreground": {
+            "dark": "#ebdbb2ff",
+            "light": "@token.appIcon"
+          }
+        }
+      }
+    },
+    {
+      "id": "app-menu",
+      "type": "appMenu",
+      "position": "left",
+      "expandOnHover": true,
+      "displayMode": "name"
+    },
+    {
+      "id": "sound",
+      "type": "audio",
+      "position": "right",
+      "details": true,
+      "group": "group-2"
+    },
+    {
+      "details": true,
+      "id": "battery",
+      "position": "right",
+      "type": "battery",
+      "group": "group-2"
+    },
+    {
+      "id": "menu-bar-items",
+      "type": "menuBarItems",
+      "position": "right",
+      "group": "group-2"
+    },
+    {
+      "id": "quick-toggles",
+      "type": "quickToggles",
+      "position": "right",
+      "group": "group-2"
+    },
+    {
+      "id": "clock",
+      "type": "clock",
+      "position": "right",
+      "format": "EEE MMM d  h:mm a",
+      "details": true,
+      "layout": {
+        "children": [
+          {
+            "field": "date",
+            "role": "secondary",
+            "type": "field"
+          },
+          {
+            "field": "time",
+            "role": "time",
+            "type": "field"
+          }
+        ],
+        "type": "row"
+      }
+    },
+    {
+      "details": true,
+      "id": "system-monitor",
+      "layout": {
+        "children": [
+          {
+            "type": "row",
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "alignment": "leading",
+                        "role": "key",
+                        "style": {
+                          "fontWeight": "medium",
+                          "minWidth": 36
+                        },
+                        "text": "CPU",
+                        "type": "text"
+                      },
+                      {
+                        "alignment": "trailing",
+                        "field": "text",
+                        "style": {
+                          "minWidth": 37
+                        },
+                        "type": "field"
+                      }
+                    ],
+                    "style": {
+                      "spacing": 0
+                    },
+                    "type": "row"
+                  },
+                  {
+                    "children": [
+                      {
+                        "height": 4,
+                        "role": "meter",
+                        "source": "cpu",
+                        "type": "progress"
+                      }
+                    ],
+                    "style": {
+                      "paddingTop": 2
+                    },
+                    "type": "column"
+                  }
+                ],
+                "style": {
+                  "minWidth": 73,
+                  "spacing": 1
+                },
+                "type": "column"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "alignment": "leading",
+                        "role": "key",
+                        "style": {
+                          "fontWeight": "medium",
+                          "minWidth": 36
+                        },
+                        "text": "MEM",
+                        "type": "text"
+                      },
+                      {
+                        "alignment": "trailing",
+                        "children": [
+                          {
+                            "field": "memory",
+                            "type": "field"
+                          },
+                          {
+                            "text": "%",
+                            "type": "text"
+                          }
+                        ],
+                        "style": {
+                          "minWidth": 37,
+                          "spacing": 0
+                        },
+                        "type": "row"
+                      }
+                    ],
+                    "style": {
+                      "spacing": 0
+                    },
+                    "type": "row"
+                  },
+                  {
+                    "children": [
+                      {
+                        "height": 4,
+                        "role": "meter",
+                        "source": "memory",
+                        "type": "progress"
+                      }
+                    ],
+                    "style": {
+                      "paddingTop": 2
+                    },
+                    "type": "column"
+                  }
+                ],
+                "style": {
+                  "minWidth": 73,
+                  "spacing": 1
+                },
+                "type": "column"
+              }
+            ],
+            "style": {
+              "spacing": 14
+            }
+          }
+        ],
+        "type": "row"
+      },
+      "position": "notchLeft",
+      "type": "system",
+      "group": "group"
+    },
+    {
+      "details": true,
+      "id": "disk",
+      "layout": {
+        "children": [
+          {
+            "children": [
+              {
+                "style": {
+                  "iconSize": 8.5
+                },
+                "type": "symbol",
+                "source": "icon"
+              }
+            ],
+            "style": {
+              "iconSize": 18
+            },
+            "type": "ring",
+            "lineWidth": 2,
+            "role": "meter",
+            "source": "disk"
+          },
+          {
+            "field": "text",
+            "type": "field"
+          }
+        ],
+        "type": "row"
+      },
+      "position": "notchLeft",
+      "type": "disk",
+      "group": "group",
+      "display": [
+        "monitor",
+        "vertical"
+      ]
+    }
+  ],
+  "workspaceSource": "spaces",
+  "profiles": [
+    {
+      "configuration": {
+        "bar": {
+          "followsWallpaper": false,
+          "marginHorizontal": null,
+          "marginVertical": null
+        },
+        "tokens": {
+          "surface": {
+            "dark": "#282828ff",
+            "light": "#ecececff"
+          },
+          "surfaceRaised": {
+            "dark": "#3c3836ff",
+            "light": "#dededeff"
+          },
+          "text": {
+            "dark": "#ebdbb2ff",
+            "light": "#0f0f0fff"
+          },
+          "textMuted": {
+            "dark": "#a89984ff",
+            "light": "#686868ff"
+          },
+          "accent": {
+            "dark": "#fe8019ff",
+            "light": "#d71921ff"
+          },
+          "track": {
+            "dark": "#504945ff",
+            "light": "#c6c6c6ff"
+          },
+          "hairline": {
+            "dark": "#ffffffff",
+            "light": "#00000014"
+          },
+          "warning": {
+            "dark": "#fabd2fff",
+            "light": "#d71921ff"
+          },
+          "critical": {
+            "dark": "#fb4934ff",
+            "light": "#d71921ff"
+          }
+        },
+        "groups": {
+          "status": {
+            "members": []
+          },
+          "others": {
+            "members": []
+          }
+        }
+      },
+      "name": "Dot edits",
+      "when": {
+        "theme": "dot"
+      }
+    }
+  ],
+  "groups": {
+    "group": {},
+    "group-2": {}
+  }
+}
